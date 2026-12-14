@@ -1,0 +1,194 @@
+/*
+ * GABARITO - Aula 08 - Desafio final: montar a palavra OLÁ
+ *
+ * Só abra depois de tentar o modelo em aulas/08-desafio-ola/ !
+ *
+ * Cada posição (leitora + LED RGB) tem 3 estados:
+ *   ESPERANDO (branco) -> nenhuma tag sobre a leitora
+ *   CERTA     (verde)  -> tag com a letra esperada para esta posição
+ *   ERRADA    (vermelho) -> tag com outra letra
+ * Quando as 3 posições ficam CERTA, os LEDs comemoram.
+ * Ao retirar uma tag, a posição volta para ESPERANDO.
+ */
+
+#include <SPI.h>
+#include <MFRC522.h>
+
+// ------------------------- Configuração -------------------------
+const byte NUM_LEITORAS = 3;
+const byte PINO_RST = 9;
+const byte PINOS_SS[NUM_LEITORAS] = {10, 8, 7};
+const byte PINOS_LED[NUM_LEITORAS][3] = {   // {R, G, B}
+  {2, 3, 4},
+  {5, 6, A0},
+  {A1, A2, A3}
+};
+const char *PALAVRA[NUM_LEITORAS] = {"O", "L", "Á"};  // letra esperada em cada posição
+const byte BLOCO_LETRA = 4;
+const byte FALHAS_PARA_REMOCAO = 3;  // leituras seguidas sem tag para considerar que saiu
+
+// --------------------------- Estado ----------------------------
+enum Estado { ESPERANDO, CERTA, ERRADA };
+
+MFRC522 leitoras[NUM_LEITORAS];
+MFRC522::MIFARE_Key chave;
+Estado estados[NUM_LEITORAS];
+byte falhasSeguidas[NUM_LEITORAS];
+bool palavraCompleta = false;
+
+// ---------------------------- LEDs -----------------------------
+void acenderCor(byte pos, bool r, bool g, bool b) {
+  digitalWrite(PINOS_LED[pos][0], r);
+  digitalWrite(PINOS_LED[pos][1], g);
+  digitalWrite(PINOS_LED[pos][2], b);
+}
+
+void mostrarEstado(byte pos) {
+  switch (estados[pos]) {
+    case ESPERANDO: acenderCor(pos, true, true, true);   break;  // branco
+    case CERTA:     acenderCor(pos, false, true, false); break;  // verde
+    case ERRADA:    acenderCor(pos, true, false, false); break;  // vermelho
+  }
+}
+
+void comemorar() {
+  for (byte vez = 0; vez < 4; vez++) {
+    for (byte p = 0; p < NUM_LEITORAS; p++) acenderCor(p, false, false, false);
+    delay(150);
+    for (byte p = 0; p < NUM_LEITORAS; p++) acenderCor(p, false, true, false);
+    delay(150);
+  }
+}
+
+// ---------------------------- RFID -----------------------------
+// Procura uma tag perto da leitora. Usa WakeupA (e não RequestA) para
+// encontrar também tags que ficaram "dormindo" (HALT) após uma leitura.
+bool detectarTag(MFRC522 &leitora) {
+  byte atqa[2];
+  byte tamanho = sizeof(atqa);
+  MFRC522::StatusCode status = leitora.PICC_WakeupA(atqa, &tamanho);
+  if (status != MFRC522::STATUS_OK && status != MFRC522::STATUS_COLLISION) {
+    return false;
+  }
+  return leitora.PICC_ReadCardSerial();
+}
+
+// Verifica se ainda há uma tag sobre a leitora, sem ler os dados.
+bool tagPresente(MFRC522 &leitora) {
+  byte atqa[2];
+  byte tamanho = sizeof(atqa);
+  MFRC522::StatusCode status = leitora.PICC_WakeupA(atqa, &tamanho);
+  if (status == MFRC522::STATUS_OK || status == MFRC522::STATUS_COLLISION) {
+    leitora.PICC_HaltA();  // volta a tag para HALT para a próxima verificação
+    return true;
+  }
+  return false;
+}
+
+// Lê a letra gravada no bloco 4 (aula 06).
+bool lerLetra(MFRC522 &leitora, String &letra) {
+  MFRC522::StatusCode status = leitora.PCD_Authenticate(
+      MFRC522::PICC_CMD_MF_AUTH_KEY_A, BLOCO_LETRA, &chave, &(leitora.uid));
+  if (status != MFRC522::STATUS_OK) return false;
+
+  byte buffer[18];
+  byte tamanho = sizeof(buffer);
+  status = leitora.MIFARE_Read(BLOCO_LETRA, buffer, &tamanho);
+  if (status != MFRC522::STATUS_OK) return false;
+
+  letra = "";
+  for (byte i = 0; i < 16 && buffer[i] != 0; i++) {
+    letra += (char)buffer[i];
+  }
+  return true;
+}
+
+void encerrarComunicacao(MFRC522 &leitora) {
+  leitora.PICC_HaltA();
+  leitora.PCD_StopCrypto1();
+}
+
+// --------------------------- Lógica ----------------------------
+void atualizarPosicao(byte pos) {
+  MFRC522 &leitora = leitoras[pos];
+
+  if (estados[pos] == ESPERANDO) {
+    // Nenhuma tag até agora: chegou alguma?
+    if (!detectarTag(leitora)) return;
+
+    String letra;
+    bool leu = lerLetra(leitora, letra);
+    encerrarComunicacao(leitora);
+    if (!leu) return;  // leitura falhou (tag em movimento?): tenta no próximo loop
+
+    estados[pos] = (letra == PALAVRA[pos]) ? CERTA : ERRADA;
+    falhasSeguidas[pos] = 0;
+
+    Serial.print("Posicao ");
+    Serial.print(pos + 1);
+    Serial.print(": \"");
+    Serial.print(letra);
+    Serial.println(estados[pos] == CERTA ? "\" -> CERTA" : "\" -> ERRADA");
+    mostrarEstado(pos);
+
+  } else {
+    // Já há uma tag (certa ou errada): ela continua lá?
+    if (tagPresente(leitora)) {
+      falhasSeguidas[pos] = 0;
+    } else if (++falhasSeguidas[pos] >= FALHAS_PARA_REMOCAO) {
+      estados[pos] = ESPERANDO;
+      Serial.print("Posicao ");
+      Serial.print(pos + 1);
+      Serial.println(": tag retirada");
+      mostrarEstado(pos);
+    }
+  }
+}
+
+bool todasCertas() {
+  for (byte p = 0; p < NUM_LEITORAS; p++) {
+    if (estados[p] != CERTA) return false;
+  }
+  return true;
+}
+
+// ------------------------ setup / loop -------------------------
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  for (byte i = 0; i < 6; i++) chave.keyByte[i] = 0xFF;
+
+  for (byte p = 0; p < NUM_LEITORAS; p++) {
+    for (byte c = 0; c < 3; c++) pinMode(PINOS_LED[p][c], OUTPUT);
+
+    leitoras[p].PCD_Init(PINOS_SS[p], PINO_RST);
+    Serial.print("Leitora ");
+    Serial.print(p + 1);
+    Serial.print(" - ");
+    leitoras[p].PCD_DumpVersionToSerial();
+
+    estados[p] = ESPERANDO;
+    falhasSeguidas[p] = 0;
+    mostrarEstado(p);
+  }
+  pinMode(PINO_RST, OUTPUT);
+  digitalWrite(PINO_RST, HIGH);
+
+  Serial.println("Monte a palavra OLA!");
+}
+
+void loop() {
+  for (byte p = 0; p < NUM_LEITORAS; p++) {
+    atualizarPosicao(p);
+  }
+
+  if (todasCertas()) {
+    if (!palavraCompleta) {
+      palavraCompleta = true;
+      Serial.println("*** PARABENS! Voce montou OLA! ***");
+      comemorar();
+    }
+  } else {
+    palavraCompleta = false;
+  }
+}
