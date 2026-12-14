@@ -1,6 +1,6 @@
 # 📌 Mapa de pinos: circuito final
 
-Este é o circuito completo da aula 08. As aulas anteriores montam **partes**
+Este é o circuito completo da aula 07. As aulas anteriores montam **partes**
 dele, sempre nos mesmos pinos, então nada precisa ser desmontado de uma aula para a outra.
 
 ## Visão geral
@@ -34,8 +34,8 @@ dele, sempre nos mesmos pinos, então nada precisa ser desmontado de uma aula pa
 | A1 | LED 3 (posição "Á"): vermelho | resistor 220 Ω → R do LED 3 |
 | A2 | LED 3: verde | resistor 220 Ω → G do LED 3 |
 | A3 | LED 3: azul | resistor 220 Ω → B do LED 3 |
-| A4 | Botão "letra certa" (só na aula 04) | botão → GND |
-| A5 | Botão "letra errada" (só na aula 04) | botão → GND |
+| A4 | Botão "letra certa" (só na aula 03) | botão → GND |
+| A5 | Botão "letra errada" (só na aula 03) | botão → GND |
 | D7 | SS da leitora 3 | 74HC4050 pino 14 |
 | D8 | SS da leitora 2 | 74HC4050 pino 11 |
 | D9 | RST (comum às 3 leitoras) | 74HC4050 pino 7 **e** resistor 10 kΩ para 5 V |
@@ -95,5 +95,5 @@ dele, sempre nos mesmos pinos, então nada precisa ser desmontado de uma aula pa
 ```
    R   GND  G   B        A perna mais longa é o GND (cátodo comum).
    │    │   │   │        Ordem mais comum: R, GND, G, B. Confirme
-   │    │   │   │        testando (aula 03), pois varia entre fabricantes.
+   │    │   │   │        testando (aula 02), pois varia entre fabricantes.
 ```

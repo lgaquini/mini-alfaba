@@ -16,8 +16,8 @@ Regra de ouro: **desconecte o USB antes de mexer em qualquer fio.**
 | Sintoma | Causa provável | O que fazer |
 |---------|----------------|-------------|
 | LED não acende | Invertido; resistor na fileira errada da protoboard | Confira a perna longa; confira se o resistor "atravessa" a divisória certa |
-| Cores trocadas (pedi verde, saiu azul) | Ordem das pernas diferente no seu LED | Rode o teste da aula 03 e corrija os números dos pinos no código |
-| LED acende ao contrário (HIGH apaga) | LED é **ânodo comum** | Veja a observação na aula 03 |
+| Cores trocadas (pedi verde, saiu azul) | Ordem das pernas diferente no seu LED | Rode o teste da aula 02 e corrija os números dos pinos no código |
+| LED acende ao contrário (HIGH apaga) | LED é **ânodo comum** | Veja a observação na aula 02 |
 | "Branco" puxado para azul/rosa | Cada cor tem brilho diferente | Normal! Para equilibrar, aumente o resistor da cor mais forte (ex.: 330 Ω no azul) |
 
 ## Leitoras RFID
@@ -26,11 +26,11 @@ Regra de ouro: **desconecte o USB antes de mexer em qualquer fio.**
 |---------|----------------|-------------|
 | `Versão do firmware: 0x00` ou `0xFF` | A leitora não está respondendo: fio solto ou trocado, sem 3,3 V, solda ruim | Meça 3,3 V entre 3.3V e GND do módulo; confira SDA/SCK/MOSI/MISO; refaça soldas |
 | Versão OK (`0x91` ou `0x92`), mas não lê tags | Tag incompatível (125 kHz) ou longe demais | Use MIFARE 13,56 MHz; encoste a tag na antena (alcance ~2–4 cm) |
-| Uma leitora funciona sozinha, mas não com as outras | Dois SS no mesmo pino; MISO mal ligado | Cada leitora precisa do **seu** pino SS; rode o sketch da aula 07 |
+| Uma leitora funciona sozinha, mas não com as outras | Dois SS no mesmo pino; MISO mal ligado | Cada leitora precisa do **seu** pino SS; rode o sketch da aula 06 |
 | Leituras falham às vezes | Leitoras perto demais (antenas interferem) | Afaste as leitoras ~10 cm umas das outras |
 | Tudo funciona no começo e depois trava | Fonte fraca (usando o pino 3,3 V do Uno) | Use o módulo AMS1117 alimentado pelo 5 V |
 | `Falha na autenticação` | A tag tem chave diferente da padrão | Use outra tag ou descubra a chave; tags novas usam `FF FF FF FF FF FF` |
-| Lê a tag, mas a letra vem vazia | A tag ainda não foi gravada | Grave com o sketch da aula 06 |
+| Lê a tag, mas a letra vem vazia | A tag ainda não foi gravada | Grave com o sketch da aula 05 |
 
 ## Como usar o multímetro para achar o defeito
 

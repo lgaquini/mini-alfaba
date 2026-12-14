@@ -44,7 +44,7 @@ algum, pesquise ou pergunte. Isso faz parte da aula!
 5. Abra **Arquivo → Exemplos → 01.Basics → Blink** e clique em **Carregar** (→).
 6. O LED marcado com **L** na placa deve piscar. 🎉
 
-## 4. Instale a biblioteca das leitoras (vamos usar na aula 05)
+## 4. Instale a biblioteca das leitoras (vamos usar na aula 04)
 
 **Ferramentas → Gerenciar Bibliotecas**, procure por `MFRC522` e instale a
 biblioteca **MFRC522 by GithubCommunity**.
