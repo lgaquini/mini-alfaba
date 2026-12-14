@@ -29,8 +29,8 @@ Regra de ouro: **desconecte o USB antes de mexer em qualquer fio.**
 | Uma leitora funciona sozinha, mas não com as outras | Dois SS no mesmo pino; MISO mal ligado | Cada leitora precisa do **seu** pino SS; rode o sketch da aula 06 |
 | Leituras falham às vezes | Leitoras perto demais (antenas interferem) | Afaste as leitoras ~10 cm umas das outras |
 | Tudo funciona no começo e depois trava | Fonte fraca (usando o pino 3,3 V do Uno) | Use o módulo AMS1117 alimentado pelo 5 V |
-| `Falha na autenticação` | A tag tem chave diferente da padrão | Use outra tag ou descubra a chave; tags novas usam `FF FF FF FF FF FF` |
-| Lê a tag, mas a letra vem vazia | A tag ainda não foi gravada | Grave com o sketch da aula 05 |
+| Aparece "tag não cadastrada" | O UID dessa tag não está no `DICIONARIO` | Cadastre com o sketch da aula 05 |
+| Cadastrei, mas continua "não cadastrada" | UID digitado errado (minúscula, `O` no lugar de `0`, espaço a mais) ou dicionário colado só num sketch | Copie a linha direto do Monitor Serial; confira se o sketch que está rodando tem o seu dicionário |
 
 ## Como usar o multímetro para achar o defeito
 

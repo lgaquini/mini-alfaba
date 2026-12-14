@@ -22,14 +22,25 @@ const byte PINOS_LED[NUM_LEITORAS][3] = {   // {R, G, B}
   {A1, A2, A3}
 };
 const char *PALAVRA[NUM_LEITORAS] = {"O", "L", "Á"};  // letra esperada em cada posição
-const byte BLOCO_LETRA = 4;
 const byte FALHAS_PARA_REMOCAO = 3;  // leituras seguidas sem tag para considerar que saiu
+
+// ------------- Dicionário (cole aqui o que você montou na aula 05) -------------
+struct Cadastro {
+  const char *uid;
+  const char *letra;
+};
+
+const Cadastro DICIONARIO[] = {
+  {"00 00 00 01", "O"},
+  {"00 00 00 02", "L"},
+  {"00 00 00 03", "Á"},
+};
+const byte TAMANHO_DICIONARIO = sizeof(DICIONARIO) / sizeof(DICIONARIO[0]);
 
 // --------------------------- Estado ----------------------------
 enum Estado { ESPERANDO, CERTA, ERRADA };
 
 MFRC522 leitoras[NUM_LEITORAS];
-MFRC522::MIFARE_Key chave;
 Estado estados[NUM_LEITORAS];
 byte falhasSeguidas[NUM_LEITORAS];
 bool palavraCompleta = false;
@@ -80,28 +91,26 @@ bool tagPresente(MFRC522 &leitora) {
   return false;
 }
 
-// Lê a letra gravada na tag (aula 05). Devolve false se a leitura falhar.
-bool lerLetra(MFRC522 &leitora, String &letra) {
-  MFRC522::StatusCode status = leitora.PCD_Authenticate(
-      MFRC522::PICC_CMD_MF_AUTH_KEY_A, BLOCO_LETRA, &chave, &(leitora.uid));
-  if (status != MFRC522::STATUS_OK) return false;
-
-  byte buffer[18];
-  byte tamanho = sizeof(buffer);
-  status = leitora.MIFARE_Read(BLOCO_LETRA, buffer, &tamanho);
-  if (status != MFRC522::STATUS_OK) return false;
-
-  letra = "";
-  for (byte i = 0; i < 16 && buffer[i] != 0; i++) {
-    letra += (char)buffer[i];
+// Transforma o UID lido em texto, no formato "A3 4F 12 9B" (aula 05).
+String uidParaTexto(const MFRC522::Uid &uid) {
+  String texto = "";
+  for (byte i = 0; i < uid.size; i++) {
+    if (i > 0) texto += ' ';
+    if (uid.uidByte[i] < 0x10) texto += '0';
+    texto += String(uid.uidByte[i], HEX);
   }
-  return true;
+  texto.toUpperCase();
+  return texto;
 }
 
-// Sempre chame depois de lerLetra.
-void encerrarComunicacao(MFRC522 &leitora) {
-  leitora.PICC_HaltA();
-  leitora.PCD_StopCrypto1();
+// Procura no dicionário a tag que acabou de ser lida.
+// Devolve a letra, ou "" se a tag não foi cadastrada.
+String letraDaTag(MFRC522 &leitora) {
+  String uid = uidParaTexto(leitora.uid);
+  for (byte i = 0; i < TAMANHO_DICIONARIO; i++) {
+    if (uid == DICIONARIO[i].uid) return DICIONARIO[i].letra;
+  }
+  return "";
 }
 
 // --------------------- Lógica do jogo (com você!) ---------------------
@@ -113,10 +122,10 @@ void atualizarPosicao(byte pos) {
   if (estados[pos] == ESPERANDO) {
     // TODO 2: a posição está esperando uma letra.
     //   a) Se detectarTag(leitora) for false, não há tag: saia da função (return).
-    //   b) Leia a letra com lerLetra(leitora, letra) e depois chame encerrarComunicacao(leitora).
-    //      Se a leitura falhar, saia da função (tentaremos de novo no próximo loop).
+    //   b) Descubra a letra com letraDaTag(leitora) e depois chame leitora.PICC_HaltA().
     //   c) Compare a letra com PALAVRA[pos]:
     //      igual -> estados[pos] = CERTA ; diferente -> estados[pos] = ERRADA
+    //      (uma tag que não está no dicionário devolve "" e cai em ERRADA)
     //   d) Zere falhasSeguidas[pos], mostre no Monitor Serial o que aconteceu
     //      e chame mostrarEstado(pos).
 
@@ -140,7 +149,6 @@ bool todasCertas() {
 void setup() {
   Serial.begin(9600);
   SPI.begin();
-  for (byte i = 0; i < 6; i++) chave.keyByte[i] = 0xFF;
 
   for (byte p = 0; p < NUM_LEITORAS; p++) {
     for (byte c = 0; c < 3; c++) pinMode(PINOS_LED[p][c], OUTPUT);

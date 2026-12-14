@@ -12,34 +12,45 @@
 const byte NUM_LEITORAS = 3;
 const byte PINO_RST = 9;
 const byte PINOS_SS[NUM_LEITORAS] = {10, 8, 7};
-const byte BLOCO_LETRA = 4;
 
 MFRC522 leitoras[NUM_LEITORAS];
-MFRC522::MIFARE_Key chave;
 
-// Lê a letra gravada na tag (aula 05). Devolve false se não conseguir.
-bool lerLetra(MFRC522 &leitora, String &letra) {
-  MFRC522::StatusCode status = leitora.PCD_Authenticate(
-      MFRC522::PICC_CMD_MF_AUTH_KEY_A, BLOCO_LETRA, &chave, &(leitora.uid));
-  if (status != MFRC522::STATUS_OK) return false;
+// ------------- Dicionário (cole aqui o que você montou na aula 05) -------------
+struct Cadastro {
+  const char *uid;
+  const char *letra;
+};
 
-  byte buffer[18];
-  byte tamanho = sizeof(buffer);
-  status = leitora.MIFARE_Read(BLOCO_LETRA, buffer, &tamanho);
-  if (status != MFRC522::STATUS_OK) return false;
+const Cadastro DICIONARIO[] = {
+  {"00 00 00 01", "O"},
+  {"00 00 00 02", "L"},
+  {"00 00 00 03", "Á"},
+};
+const byte TAMANHO_DICIONARIO = sizeof(DICIONARIO) / sizeof(DICIONARIO[0]);
 
-  letra = "";
-  for (byte i = 0; i < 16 && buffer[i] != 0; i++) {
-    letra += (char)buffer[i];
+// Transforma o UID lido em texto, no formato "A3 4F 12 9B" (aula 05)
+String uidParaTexto(const MFRC522::Uid &uid) {
+  String texto = "";
+  for (byte i = 0; i < uid.size; i++) {
+    if (i > 0) texto += ' ';
+    if (uid.uidByte[i] < 0x10) texto += '0';
+    texto += String(uid.uidByte[i], HEX);
   }
-  return true;
+  texto.toUpperCase();
+  return texto;
+}
+
+// Procura o UID no dicionário. Devolve a letra, ou "" se a tag não foi cadastrada.
+String buscarLetra(const String &uid) {
+  for (byte i = 0; i < TAMANHO_DICIONARIO; i++) {
+    if (uid == DICIONARIO[i].uid) return DICIONARIO[i].letra;
+  }
+  return "";
 }
 
 void setup() {
   Serial.begin(9600);
   SPI.begin();
-
-  for (byte i = 0; i < 6; i++) chave.keyByte[i] = 0xFF;
 
   for (byte n = 0; n < NUM_LEITORAS; n++) {
     leitoras[n].PCD_Init(PINOS_SS[n], PINO_RST);
@@ -64,21 +75,18 @@ void loop() {
       Serial.print(n + 1);
       Serial.print(": ");
 
-      String letra;
-      if (lerLetra(leitoras[n], letra)) {
-        if (letra.length() == 0) {
-          Serial.println("tag sem letra gravada (use a aula 05)");
-        } else {
-          Serial.print("letra \"");
-          Serial.print(letra);
-          Serial.println("\"");
-        }
+      String uid = uidParaTexto(leitoras[n].uid);
+      String letra = buscarLetra(uid);
+      Serial.print(uid);
+      if (letra.length() > 0) {
+        Serial.print(" -> letra \"");
+        Serial.print(letra);
+        Serial.println("\"");
       } else {
-        Serial.println("nao consegui ler a letra");
+        Serial.println(" -> tag nao cadastrada (veja a aula 05)");
       }
 
       leitoras[n].PICC_HaltA();
-      leitoras[n].PCD_StopCrypto1();
     }
   }
 }

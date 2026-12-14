@@ -23,8 +23,8 @@
 3. O chip responde "modulando" o campo, e a leitora decodifica a resposta.
 4. Alcance: poucos centímetros (2 a 4 cm com o RC522).
 
-Toda tag tem um **UID** (identificador único) gravado de fábrica, e também uma
-**memória** onde podemos gravar dados (aula 05).
+Toda tag tem um **UID** (identificador único) gravado de fábrica. É com ele que
+o programa vai descobrir qual letra cada tag representa (aula 05).
 
 ## 2. Como o Arduino conversa com a leitora: SPI
 
@@ -110,7 +110,7 @@ sozinhas. Com ele, o RST fica sempre em nível alto (leitora ligada).
 2. Qual a distância máxima de leitura? Ela muda se houver algo entre a tag e a leitora (papel, mão, celular, metal)?
 3. Faça o LED RGB 1 piscar verde quando uma tag for lida.
 4. **Pensando no projeto:** dá para usar o UID para saber qual letra é a tag?
-   Quais as vantagens e desvantagens? (Isso é o que discutiremos na aula 05.)
+   Como o programa faria isso? (É o que vamos fazer na aula 05.)
 
 ## ✅ Checklist
 - [ ] Sei explicar como a tag recebe energia sem bateria

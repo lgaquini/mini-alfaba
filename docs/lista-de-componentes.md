@@ -27,7 +27,7 @@
 
 | Qtd | Item | Observação |
 |----:|------|------------|
-| 1 | Etiquetas adesivas ou fita crepe + caneta permanente | Escrever a letra em cada tag depois de gravada |
+| 1 | Etiquetas adesivas ou fita crepe + caneta permanente | Escrever a letra em cada tag depois de cadastrada |
 | 1 | Base de papelão, MDF ou acrílico (~35 × 12 cm) | Fixar as 3 leitoras lado a lado, **com ~10 cm de distância entre elas** |
 | 1 | Pacote de abraçadeiras ou fita dupla face | Prender leitoras e protoboard na base |
 
@@ -56,7 +56,7 @@
 4. **Teste rápido:** antes de montar o kit, rode o sketch da [aula 04](../aulas/04-rfid-uma-leitora/)
    em cada leitora para não entregar um módulo com defeito.
 
-## Letras sugeridas para gravar
+## Letras sugeridas para cadastrar
 
 | Corretas (desafio) | Distratoras (para testar o vermelho) |
 |--------------------|--------------------------------------|

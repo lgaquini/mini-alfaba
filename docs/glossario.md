@@ -10,15 +10,13 @@
 
 **Barramento:** conjunto de fios compartilhado por vários dispositivos. No SPI, SCK/MOSI/MISO são compartilhados pelas leitoras.
 
-**Bloco (MIFARE):** pedaço de 16 bytes da memória da tag. Gravamos a letra no bloco 4.
-
-**Byte:** 8 bits. Um caractere simples como `O` ocupa 1 byte; `Á` ocupa 2 bytes em UTF-8.
+**Byte:** 8 bits. O UID de uma tag MIFARE Classic tem 4 bytes, mostrados em hexadecimal (ex.: `A3 4F 12 9B`).
 
 **Cátodo comum:** LED RGB em que os três LEDs internos compartilham o terminal negativo (GND).
 
-**Chave (key) MIFARE:** senha de 6 bytes que protege cada setor da tag. A padrão de fábrica é `FF FF FF FF FF FF`.
-
 **Curto-circuito:** ligação direta entre + e − sem nada limitando a corrente. Esquenta e pode queimar componentes.
+
+**Dicionário:** tabela de consulta em que cada **chave** leva a um **valor**. No projeto, a chave é o UID da tag e o valor é a letra que ela representa.
 
 **Desacoplamento (capacitor de):** capacitor pequeno perto de um CI que "segura" a tensão estável durante picos de consumo.
 
@@ -30,7 +28,7 @@
 
 **Lei de Ohm:** V = R × I. Relaciona tensão, resistência e corrente.
 
-**MIFARE Classic 1K:** tipo de tag RFID de 13,56 MHz com 1 KB de memória, dividida em 16 setores de 4 blocos.
+**MIFARE Classic 1K:** tipo de tag RFID de 13,56 MHz com um UID de 4 bytes. É a tag que vem com o RC522.
 
 **MISO / MOSI / SCK / SS:** sinais do SPI. *Master In Slave Out* (dados da leitora para o Arduino), *Master Out Slave In* (dados do Arduino para a leitora), *Serial Clock* (relógio) e *Slave Select* (escolhe com qual leitora falar). No RC522 o pino SS se chama **SDA**.
 
@@ -54,10 +52,10 @@
 
 **SPI:** protocolo de comunicação serial rápido entre um "mestre" (Arduino) e vários "escravos" (leitoras).
 
+**Struct:** forma de juntar várias informações num pacote só. No dicionário, cada `Cadastro` junta um UID e uma letra.
+
 **Tag (PICC):** o cartão/chaveiro/adesivo RFID. Na biblioteca aparece como PICC; a leitora aparece como PCD.
 
-**UID:** número de identificação único gravado de fábrica em cada tag.
-
-**UTF-8:** forma de representar texto em bytes. Letras com acento usam mais de um byte.
+**UID:** número de identificação único gravado de fábrica em cada tag. O programa usa o UID para procurar a letra no dicionário.
 
 **Volt (V):** unidade de tensão ("pressão" elétrica).

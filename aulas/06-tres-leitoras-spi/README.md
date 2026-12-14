@@ -61,7 +61,9 @@ e é por isso que o código inicia as leitoras em sequência, uma por uma.
 
 1. No início, o programa mostra a versão de **cada** leitora. As três precisam dar `0x91` ou `0x92`.
    Se uma der `0x00`/`0xFF`, o problema está nas ligações **dela** (provavelmente o SS ou a alimentação).
-2. Aproxime tags em leitoras diferentes: o programa mostra o número da leitora e a letra gravada.
+2. Antes de carregar, **cole o seu `DICIONARIO` da aula 05** no lugar dos exemplos.
+3. Aproxime tags em leitoras diferentes: o programa mostra o número da leitora,
+   o UID e a letra que ele encontrou no dicionário.
 
 ### Novidade no código: arrays
 

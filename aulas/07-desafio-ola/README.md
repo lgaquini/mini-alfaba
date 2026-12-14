@@ -1,7 +1,7 @@
 # Aula 07: 🏆 Desafio final: OLÁ
 
 Hora de juntar tudo: as **3 leitoras** (aula 06), os **3 LEDs RGB** (aula 02),
-as **letras gravadas** (aula 05) e a **lógica de estados** (aula 03).
+o **dicionário de tags** (aula 05) e a **lógica de estados** (aula 03).
 
 ## O comportamento esperado
 
@@ -9,7 +9,7 @@ as **letras gravadas** (aula 05) e a **lógica de estados** (aula 03).
 |----------|----------------|
 | Nenhuma tag sobre a leitora | ⚪ Branco |
 | Tag com a letra certa para aquela posição | 🟢 Verde |
-| Tag com qualquer outra letra | 🔴 Vermelho |
+| Tag com qualquer outra letra, ou não cadastrada | 🔴 Vermelho |
 | Tag retirada | volta para ⚪ Branco |
 | As 3 posições certas: **O L Á** | 🟢🟢🟢 piscam comemorando! |
 
@@ -28,6 +28,8 @@ Se você seguiu as aulas, **o circuito já está pronto**: os LEDs da aula 02
 continuam nos pinos D2–D6 e A0–A3, e as leitoras da aula 06 estão ligadas.
 Os botões da aula 03 podem ser retirados.
 
+Antes de carregar o código, **cole o seu `DICIONARIO` da aula 05** no lugar dos exemplos.
+
 Confira tudo com o [mapa de pinos](../../docs/pinagem.md) e prenda as leitoras
 numa base, espaçadas ~10 cm, com o LED de cada posição logo acima da sua leitora.
 
@@ -42,13 +44,13 @@ Antes de abrir o código, responda no caderno:
 
 ## 3. O código-modelo
 
-Abra [`07_desafio_ola/07_desafio_ola.ino`](07_desafio_ola/07_desafio_ola.ino).
+Abra [`07_desafio_ola.ino`](07_desafio_ola.ino).
 A comunicação com as leitoras está pronta. Você vai completar os **TODOs**, nesta ordem:
 
 | TODO | O que fazer | Como testar |
 |------|-------------|-------------|
 | 1 | `mostrarEstado`: cor de acordo com o estado | Mude o estado inicial no `setup` para CERTA/ERRADA e veja a cor |
-| 2 | Detectar a tag, ler a letra e decidir CERTA/ERRADA | Coloque tags: o LED deve mudar (mas ainda não volta ao branco) |
+| 2 | Detectar a tag, buscar a letra no dicionário e decidir CERTA/ERRADA | Coloque tags: o LED deve mudar (mas ainda não volta ao branco) |
 | 3 | Detectar a **retirada** da tag | Tire a tag: o LED volta ao branco |
 | 4 | `todasCertas` | Monte OLÁ: deve aparecer "PARABENS" no Monitor Serial |
 | 5 | `comemorar` | Monte OLÁ: os LEDs piscam |
@@ -68,11 +70,11 @@ Isso é uma forma de **filtragem**, muito comum em sistemas com sensores.
 
 ## 5. Quando terminar
 
-Compare sua solução com o [gabarito](../../solucoes/07_ola_completo/07_ola_completo.ino).
+Compare sua solução com o [gabarito](../../solucoes/07_ola_completo.ino).
 Não precisa ser igual: se funciona e você sabe explicar, está certo!
 
 ## 📝 Desafios extras
-1. Troque a palavra para `SOL` ou `MAR` (você vai precisar gravar novas tags).
+1. Troque a palavra para `SOL` ou `MAR` (você vai precisar cadastrar novas tags).
    Quantas linhas do código precisaram mudar?
 2. Mostre no Monitor Serial a palavra que está sendo formada, ex.: `O _ A`.
 3. Se a mesma tag for colocada numa leitora e retirada várias vezes, conte as tentativas e mostre ao completar a palavra.
