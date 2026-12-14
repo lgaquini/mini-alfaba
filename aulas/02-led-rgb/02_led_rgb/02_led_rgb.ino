@@ -2,17 +2,17 @@
  * Aula 02 - LED RGB
  *
  * Circuito (LED RGB cátodo comum, posição 1):
- *   D2 -> 220 ohms -> R
- *   D3 -> 220 ohms -> G
- *   D4 -> 220 ohms -> B
+ *   GPIO 32 -> 100 ohms -> R
+ *   GPIO 33 -> 100 ohms -> G
+ *   GPIO 25 -> 100 ohms -> B
  *   perna longa -> GND
  */
 
-const byte PINO_R = 2;
-const byte PINO_G = 3;
-const byte PINO_B = 4;
+const byte PINO_R = 32;
+const byte PINO_G = 33;
+const byte PINO_B = 25;
 
-// Mude para false se o seu LED for ânodo comum (perna longa no 5V).
+// Mude para false se o seu LED for ânodo comum (perna longa no 3V3).
 const bool CATODO_COMUM = true;
 
 // Acende cada cor conforme os parâmetros (true = acesa, false = apagada).
@@ -31,7 +31,7 @@ void setup() {
   pinMode(PINO_R, OUTPUT);
   pinMode(PINO_G, OUTPUT);
   pinMode(PINO_B, OUTPUT);
-  Serial.begin(9600);
+  Serial.begin(115200);
 
   // Teste de pernas: cada cor sozinha. Confira se bate com a mensagem!
   Serial.println("Teste: so VERMELHO");

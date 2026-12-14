@@ -20,6 +20,21 @@ No tipo **cátodo comum**, os três compartilham o terminal negativo (a perna **
 
 Cada cor precisa do **seu próprio resistor**: são três LEDs independentes.
 
+### Que resistor usar?
+
+Cada cor de LED "consome" uma parte da tensão (a **queda de tensão** do LED):
+~2 V no vermelho e ~3 V no verde e no azul. O resistor fica com o que sobra dos
+3,3 V do pino, e é isso que define a corrente (**Lei de Ohm**: I = V / R):
+
+| Cor | Sobra para o resistor | Corrente com 100 Ω |
+|-----|-----------------------|--------------------|
+| Vermelho | 3,3 − 2 = 1,3 V | 1,3 / 100 = **13 mA** |
+| Verde / azul | 3,3 − 3 = 0,3 V | 0,3 / 100 = **3 mA** |
+
+Por isso usamos **100 Ω** em todas as cores: o vermelho fica dentro do que o pino
+do ESP32 aguenta com folga, e o verde e o azul ainda acendem bem (são LEDs muito
+eficientes). Com 220 Ω, verde e azul ficariam fracos demais.
+
 ## 2. Misturando cores (síntese aditiva)
 
 | Vermelho | Verde | Azul | Resultado |
@@ -34,10 +49,10 @@ Cada cor precisa do **seu próprio resistor**: são três LEDs independentes.
 ## 3. Montagem: LED 1 (posição "O")
 
 ```
- D2 ── 220 Ω ── R
- D3 ── 220 Ω ── G       LED RGB 1
- D4 ── 220 Ω ── B
- GND ────────── perna longa
+ GPIO 32 ── 100 Ω ── R
+ GPIO 33 ── 100 Ω ── G       LED RGB 1
+ GPIO 25 ── 100 Ω ── B
+ GND ─────────────── perna longa
 ```
 
 **Pergunta:** por que cada cor usa um resistor separado, e não um só no GND?
@@ -68,7 +83,7 @@ programa mais fácil de ler e de corrigir.
 
 ## ⚠️ E se o meu LED for ânodo comum?
 
-No ânodo comum a perna longa vai no **5 V** e a lógica inverte: `LOW` acende,
+No ânodo comum a perna longa vai no **3V3** e a lógica inverte: `LOW` acende,
 `HIGH` apaga. No código, mude `const bool CATODO_COMUM = true;` para `false`.
 
 ## 5. Monte os outros dois LEDs
@@ -77,9 +92,9 @@ Repita a montagem para os LEDs 2 e 3 (veja o [mapa de pinos](../../docs/pinagem.
 
 | LED | R | G | B |
 |-----|---|---|---|
-| 1 | D2 | D3 | D4 |
-| 2 | D5 | D6 | A0 |
-| 3 | A1 | A2 | A3 |
+| 1 | 32 | 33 | 25 |
+| 2 | 26 | 27 | 14 |
+| 3 | 13 | 4 | 21 |
 
 Deixe os três LEDs montados numa ponta da protoboard: **eles ficam no projeto final.**
 
@@ -87,7 +102,7 @@ Deixe os três LEDs montados numa ponta da protoboard: **eles ficam no projeto f
 1. Faça o LED mostrar todas as 7 cores da tabela, uma por segundo.
 2. Crie as funções `branco()`, `verde()` e `vermelho()` que chamam `acenderCor`.
 3. Altere o programa para controlar os **3 LEDs**. Dica: use um *array*
-   `const byte PINOS[3][3] = {{2,3,4},{5,6,A0},{A1,A2,A3}};` e uma função
+   `const byte PINOS[3][3] = {{32,33,25},{26,27,14},{13,4,21}};` e uma função
    `acenderCor(byte led, bool r, bool g, bool b)`.
 4. O "branco" ficou azulado ou rosado? Experimente trocar o resistor do azul
    por um de valor maior e observe. Por que isso acontece?

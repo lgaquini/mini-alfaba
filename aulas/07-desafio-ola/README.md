@@ -25,7 +25,7 @@ Exemplos:
 ## 1. Montagem
 
 Se você seguiu as aulas, **o circuito já está pronto**: os LEDs da aula 02
-continuam nos pinos D2–D6 e A0–A3, e as leitoras da aula 06 estão ligadas.
+continuam nos GPIO 32, 33, 25, 26, 27, 14, 13, 4 e 21, e as leitoras da aula 06 estão ligadas.
 Os botões da aula 03 podem ser retirados.
 
 Antes de carregar o código, **cole o seu `DICIONARIO` da aula 05** no lugar dos exemplos.
@@ -79,7 +79,7 @@ Não precisa ser igual: se funciona e você sabe explicar, está certo!
 2. Mostre no Monitor Serial a palavra que está sendo formada, ex.: `O _ A`.
 3. Se a mesma tag for colocada numa leitora e retirada várias vezes, conte as tentativas e mostre ao completar a palavra.
 4. **Pergunta para a próxima reunião do lab:** o que precisaria mudar para ter
-   10 posições? E o que limita esse número no Arduino Uno (pinos? memória? tempo de leitura?)
+   10 posições? E o que limita esse número no ESP32 (pinos? memória? tempo de leitura?)
 
 ## ✅ Checklist final
 - [ ] Branco/verde/vermelho funcionam nas 3 posições

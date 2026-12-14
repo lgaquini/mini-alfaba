@@ -13,15 +13,15 @@ nesses fios). O que diferencia cada leitora é o seu pino **SS** (no RC522, cham
 ```
                  SCK  ──────┬──────────┬──────────┐
                  MOSI ──────┼─┬────────┼─┬────────┼─┐
-   ARDUINO       MISO ──────┼─┼─┬──────┼─┼─┬──────┼─┼─┐
+   ESP32         MISO ──────┼─┼─┬──────┼─┼─┬──────┼─┼─┐
                  RST  ──────┼─┼─┼─┬────┼─┼─┼─┬────┼─┼─┼─┐
                             │ │ │ │    │ │ │ │    │ │ │ │
-                 SS1 (D10) ─┤LEITORA 1 │ │ │ │    │ │ │ │
-                 SS2 (D8)  ────────────┤LEITORA 2 │ │ │ │
-                 SS3 (D7)  ───────────────────────┤LEITORA 3
+                 SS1 (5)   ─┤LEITORA 1 │ │ │ │    │ │ │ │
+                 SS2 (17)  ────────────┤LEITORA 2 │ │ │ │
+                 SS3 (16)  ───────────────────────┤LEITORA 3
 ```
 
-- O Arduino coloca **LOW** no SS da leitora com quem quer falar e **HIGH** nos outros.
+- O ESP32 coloca **LOW** no SS da leitora com quem quer falar e **HIGH** nos outros.
 - As leitoras com SS em HIGH **ignoram** o que passa no barramento e **soltam** o fio MISO
   (ficam em "alta impedância"), para não atrapalhar quem está falando.
 - A biblioteca MFRC522 faz essa troca automaticamente: basta criar um objeto por leitora,
@@ -31,25 +31,22 @@ nesses fios). O que diferencia cada leitora é o seu pino **SS** (no RC522, cham
 
 ## 2. Relembrando: o pull-up no RST
 
-O resistor de **10 kΩ entre D9 e 5 V** (montado na aula 04) agora segura o RST das
+O resistor de **10 kΩ entre o GPIO 22 e o 3,3 V** (montado na aula 04) agora segura o RST das
 **três** leitoras. Como o RST é compartilhado, um reset reinicia todas ao mesmo tempo,
 e é por isso que o código inicia as leitoras em sequência, uma por uma.
 
 ## 3. Montagem (desconectado!)
 
-1. **Retire** os fios que ligavam os pinos 11 e 14 do 74HC4050 ao GND.
-2. Acrescente:
+1. Ligue o pino **SDA** de cada nova leitora no seu próprio pino do ESP32:
 
 | De | Para |
 |----|------|
-| D8 | pino 11 do 74HC4050 |
-| D7 | pino 14 do 74HC4050 |
-| pino 12 do 74HC4050 | SDA da leitora 2 |
-| pino 15 do 74HC4050 | SDA da leitora 3 |
+| GPIO 17 | SDA da leitora 2 |
+| GPIO 16 | SDA da leitora 3 |
 
-3. Leitoras 2 e 3: ligue **SCK, MOSI, RST, MISO, 3.3V e GND** nos **mesmos pontos** da leitora 1
+2. Leitoras 2 e 3: ligue **SCK, MOSI, RST, MISO, 3.3V e GND** nos **mesmos pontos** da leitora 1
    (use as fileiras da protoboard para "distribuir" cada sinal).
-4. **Posicione as leitoras a pelo menos ~10 cm umas das outras.** As antenas
+3. **Posicione as leitoras a pelo menos ~10 cm umas das outras.** As antenas
    interferem entre si se ficarem muito perto.
 
 > 💡 Organização ajuda muito: use cores de fio padronizadas

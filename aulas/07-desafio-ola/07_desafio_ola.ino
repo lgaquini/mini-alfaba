@@ -14,12 +14,12 @@
 
 // ------------------------- Configuração -------------------------
 const byte NUM_LEITORAS = 3;
-const byte PINO_RST = 9;
-const byte PINOS_SS[NUM_LEITORAS] = {10, 8, 7};
+const byte PINO_RST = 22;
+const byte PINOS_SS[NUM_LEITORAS] = {5, 17, 16};
 const byte PINOS_LED[NUM_LEITORAS][3] = {   // {R, G, B}
-  {2, 3, 4},
-  {5, 6, A0},
-  {A1, A2, A3}
+  {32, 33, 25},
+  {26, 27, 14},
+  {13, 4, 21}
 };
 const char *PALAVRA[NUM_LEITORAS] = {"O", "L", "Á"};  // letra esperada em cada posição
 const byte FALHAS_PARA_REMOCAO = 3;  // leituras seguidas sem tag para considerar que saiu
@@ -147,7 +147,7 @@ bool todasCertas() {
 
 // ------------------------ setup / loop -------------------------
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   SPI.begin();
 
   for (byte p = 0; p < NUM_LEITORAS; p++) {

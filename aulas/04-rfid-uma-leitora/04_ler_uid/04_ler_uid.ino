@@ -3,20 +3,20 @@
  *
  * Biblioteca: MFRC522 (by GithubCommunity) - instalar pelo Gerenciador de Bibliotecas
  *
- * Ligações (através do 74HC4050, ver docs/pinagem.md):
- *   D13 SCK, D11 MOSI, D12 MISO (direto), D10 SS/SDA leitora 1, D9 RST
+ * Ligações (direto, ver docs/pinagem.md):
+ *   GPIO 18 SCK, GPIO 23 MOSI, GPIO 19 MISO, GPIO 5 SS/SDA leitora 1, GPIO 22 RST
  */
 
 #include <SPI.h>
 #include <MFRC522.h>
 
-const byte PINO_SS = 10;
-const byte PINO_RST = 9;
+const byte PINO_SS = 5;
+const byte PINO_RST = 22;
 
 MFRC522 leitora(PINO_SS, PINO_RST);
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   SPI.begin();          // inicia o barramento SPI
   leitora.PCD_Init();   // inicia a leitora
 

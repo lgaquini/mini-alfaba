@@ -5,7 +5,7 @@
  * Quem sabe que "a tag A3 4F 12 9B é a letra O" é o PROGRAMA, através do DICIONARIO.
  *
  * Como cadastrar:
- *   1. Carregue o código e abra o Monitor Serial em 9600 baud.
+ *   1. Carregue o código e abra o Monitor Serial em 115200 baud.
  *   2. Aproxime uma tag. Se ela não estiver no dicionário, o programa mostra
  *      uma linha pronta, por exemplo:   {"A3 4F 12 9B", "?"},
  *   3. Copie a linha para dentro do DICIONARIO (abaixo), troque o "?" pela letra
@@ -18,8 +18,8 @@
 #include <SPI.h>
 #include <MFRC522.h>
 
-const byte PINO_SS = 10;
-const byte PINO_RST = 9;
+const byte PINO_SS = 5;
+const byte PINO_RST = 22;
 
 MFRC522 leitora(PINO_SS, PINO_RST);
 
@@ -62,7 +62,7 @@ String buscarLetra(const String &uid) {
 }
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   SPI.begin();
   leitora.PCD_Init();
 

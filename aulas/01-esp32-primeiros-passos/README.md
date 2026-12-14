@@ -1,4 +1,4 @@
-# Aula 01: Primeiros passos com o Arduino
+# Aula 01: Primeiros passos com o ESP32
 
 ## Objetivos
 - Entender a estrutura de um sketch (`setup` e `loop`)
@@ -20,22 +20,22 @@ void loop() {
 | Função | O que faz |
 |--------|-----------|
 | `pinMode(pino, OUTPUT)` | Configura o pino como saída |
-| `digitalWrite(pino, HIGH)` | Coloca 5 V no pino |
+| `digitalWrite(pino, HIGH)` | Coloca 3,3 V no pino |
 | `digitalWrite(pino, LOW)` | Coloca 0 V no pino |
 | `delay(ms)` | Espera `ms` milissegundos (1000 ms = 1 s) |
-| `Serial.begin(9600)` | Inicia a comunicação com o computador |
+| `Serial.begin(115200)` | Inicia a comunicação com o computador |
 | `Serial.println("texto")` | Envia um texto e pula linha |
 
 ## 2. Montagem
 
 ### O mínimo que você precisa saber
 
-**O LED tem lado.** A perna **longa** (ânodo, +) vai para o lado do pino do Arduino;
+**O LED tem lado.** A perna **longa** (ânodo, +) vai para o lado do pino do ESP32;
 a perna **curta** (cátodo, −, lado chanfrado) vai para o GND. Invertido, ele simplesmente não acende.
 
 **O LED sempre precisa de um resistor em série.** Sem ele passa corrente demais e o
-LED (ou o pino do Arduino) queima. Para os LEDs deste projeto, use **220 Ω**
-(faixas vermelho, vermelho, marrom).
+LED (ou o pino do ESP32) queima. Para os LEDs deste projeto, use **100 Ω**
+(faixas marrom, preto, marrom).
 
 **A protoboard** tem furos ligados por dentro:
 
@@ -52,18 +52,18 @@ Duas pernas na **mesma meia-fileira** estão ligadas; em fileiras diferentes, n�
 
 ### Ligação
 
-Agora o LED será controlado pelo **pino D2** (o mesmo que, no projeto final,
+Agora o LED será controlado pelo **GPIO 32** (o mesmo que, no projeto final,
 controla o vermelho do LED 1):
 
 ```
- Arduino D2 ──── resistor 220 Ω ──── perna longa do LED
-                                     perna curta do LED ──── GND
+ GPIO 32 ──── resistor 100 Ω ──── perna longa do LED
+                                  perna curta do LED ──── GND
 ```
 
 ## 3. Código
 
 Abra [`01_pisca_led/01_pisca_led.ino`](01_pisca_led/01_pisca_led.ino), carregue
-na placa e abra o **Monitor Serial** (ícone de lupa, canto superior direito) em **9600 baud**.
+na placa e abra o **Monitor Serial** (ícone de lupa, canto superior direito) em **115200 baud**.
 
 ## 4. Entendendo o código
 
@@ -80,7 +80,7 @@ na placa e abra o **Monitor Serial** (ícone de lupa, canto superior direito) em
    (Dica: use um `for` no `setup`.)
 
 ## 💡 Para praticar em casa
-O simulador on-line **Wokwi** (<https://wokwi.com>) simula Arduino Uno, LEDs, LEDs RGB
+O simulador on-line **Wokwi** (<https://wokwi.com>) simula o ESP32 DevKit, LEDs, LEDs RGB
 e botões: dá para refazer as aulas 01 a 03 sem o kit.
 
 ## ✅ Checklist

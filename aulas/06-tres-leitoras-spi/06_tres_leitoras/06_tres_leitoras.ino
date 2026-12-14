@@ -1,8 +1,8 @@
 /*
  * Aula 06 - Três leitoras RC522 no mesmo barramento SPI
  *
- * Compartilhados: SCK (D13), MOSI (D11), MISO (D12), RST (D9)
- * Individuais (SS/SDA): leitora 1 = D10, leitora 2 = D8, leitora 3 = D7
+ * Compartilhados: SCK (GPIO 18), MOSI (GPIO 23), MISO (GPIO 19), RST (GPIO 22)
+ * Individuais (SS/SDA): leitora 1 = GPIO 5, leitora 2 = GPIO 17, leitora 3 = GPIO 16
  * Ver docs/pinagem.md
  */
 
@@ -10,8 +10,8 @@
 #include <MFRC522.h>
 
 const byte NUM_LEITORAS = 3;
-const byte PINO_RST = 9;
-const byte PINOS_SS[NUM_LEITORAS] = {10, 8, 7};
+const byte PINO_RST = 22;
+const byte PINOS_SS[NUM_LEITORAS] = {5, 17, 16};
 
 MFRC522 leitoras[NUM_LEITORAS];
 
@@ -49,7 +49,7 @@ String buscarLetra(const String &uid) {
 }
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   SPI.begin();
 
   for (byte n = 0; n < NUM_LEITORAS; n++) {

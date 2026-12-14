@@ -69,7 +69,7 @@ A mesma da aula 04 (só a leitora 1).
 
 [`05_cadastrar_tags/05_cadastrar_tags.ino`](05_cadastrar_tags/05_cadastrar_tags.ino)
 
-1. Carregue o código e abra o Monitor Serial (9600).
+1. Carregue o código e abra o Monitor Serial (115200).
 2. Aproxime uma tag. Como ela ainda não está no dicionário, o programa mostra
    uma linha pronta:
    ```

@@ -25,7 +25,7 @@ Um pino de entrada **desconectado** fica "flutuando": lê HIGH ou LOW
 aleatoriamente (tente encostar o dedo!). Para resolver, usamos um resistor
 de **pull-up**, que mantém o pino em HIGH até o botão ligá-lo ao GND.
 
-O Arduino já tem esse resistor **dentro do chip**. Basta usar:
+O ESP32 já tem esse resistor **dentro do chip**. Basta usar:
 
 ```cpp
 pinMode(PINO_BOTAO, INPUT_PULLUP);
@@ -38,8 +38,8 @@ Atenção à lógica **invertida**: botão solto = `HIGH`, botão apertado = `LO
 Mantenha o LED RGB 1 da aula 02 e acrescente:
 
 ```
- A4 ──── botão "CERTA"  ──── GND
- A5 ──── botão "ERRADA" ──── GND
+ GPIO 15 ──── botão "CERTA"  ──── GND
+ GPIO 12 ──── botão "ERRADA" ──── GND
 ```
 
 > O botão táctil tem 4 pernas, ligadas duas a duas. Coloque-o **atravessando

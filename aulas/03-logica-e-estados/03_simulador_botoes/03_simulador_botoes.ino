@@ -2,17 +2,17 @@
  * Aula 03 - Simulador de uma posição do Mini Alfaba com botões
  *
  * Circuito:
- *   LED RGB 1: D2 (R), D3 (G), D4 (B), cada um com resistor de 220 ohms
- *   Botão CERTA:  A4 -> botão -> GND
- *   Botão ERRADA: A5 -> botão -> GND
- *   (pull-up interno do Arduino, sem resistor externo)
+ *   LED RGB 1: GPIO 32 (R), 33 (G), 25 (B), cada um com resistor de 100 ohms
+ *   Botão CERTA:  GPIO 15 -> botão -> GND
+ *   Botão ERRADA: GPIO 12 -> botão -> GND
+ *   (pull-up interno do ESP32, sem resistor externo)
  */
 
-const byte PINO_R = 2;
-const byte PINO_G = 3;
-const byte PINO_B = 4;
-const byte BOTAO_CERTA = A4;
-const byte BOTAO_ERRADA = A5;
+const byte PINO_R = 32;
+const byte PINO_G = 33;
+const byte PINO_B = 25;
+const byte BOTAO_CERTA = 15;
+const byte BOTAO_ERRADA = 12;
 
 enum Estado { ESPERANDO, CERTA, ERRADA };
 Estado estadoAtual = ESPERANDO;
@@ -47,7 +47,7 @@ void setup() {
   pinMode(PINO_B, OUTPUT);
   pinMode(BOTAO_CERTA, INPUT_PULLUP);
   pinMode(BOTAO_ERRADA, INPUT_PULLUP);
-  Serial.begin(9600);
+  Serial.begin(115200);
   mostrarEstado(estadoAtual);
 }
 
